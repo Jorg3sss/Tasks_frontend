@@ -1,0 +1,79 @@
+/* ── Variables de tema ────────────────────────────────────────────
+   Light mode (defecto) — basado en 4.txt: card blanco, texto oscuro
+   Dark mode             — oscuro con mismo acento azul
+─────────────────────────────────────────────────────────────────── */
+:root {
+  /* Fondo de página */
+  --c-bg:            #f5f5f5;
+  /* Card / panel */
+  --c-card:          #ffffff;
+  --c-card-border:   #e5e7eb;
+  /* Inputs */
+  --c-input:         #ffffff;
+  --c-input-border:  #d1d5db;
+  /* Textos */
+  --c-text-1:        #111827;   /* primario */
+  --c-text-2:        #6b7280;   /* secundario */
+  --c-text-3:        #9ca3af;   /* muted */
+  /* Iconos */
+  --c-icon:          #9ca3af;
+  /* Acento principal — azul que combina con negro */
+  --c-accent:        #2563eb;
+  --c-accent-text:   #ffffff;
+  --c-accent-shadow: rgba(37,99,235,0.35);
+  /* Superficies / badges */
+  --c-surface:       #f3f4f6;
+  --c-surface-hover: #e5e7eb;
+  --c-badge:         #f3f4f6;
+  /* Separadores */
+  --c-separator:     #e5e7eb;
+  /* Tabs selector */
+  --c-tab-bg:        #f3f4f6;
+  --c-tab-border:    #e5e7eb;
+}
+
+.dark {
+  --c-bg:            #0f0f0f;
+  --c-card:          #1a1a1a;
+  --c-card-border:   #262626;
+  --c-input:         #111111;
+  --c-input-border:  #2e2e2e;
+  --c-text-1:        #f5f5f5;
+  --c-text-2:        #888888;
+  --c-text-3:        #555555;
+  --c-icon:          #555555;
+  --c-accent:        #3b82f6;
+  --c-accent-text:   #ffffff;
+  --c-accent-shadow: rgba(59,130,246,0.40);
+  --c-surface:       #242424;
+  --c-surface-hover: #2e2e2e;
+  --c-badge:         #1e1e1e;
+  --c-separator:     #262626;
+  --c-tab-bg:        #111111;
+  --c-tab-border:    #262626;
+}
+
+/* ── Base ─────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text-1);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+input, select, textarea {
+  color: var(--c-text-1);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--c-text-3);
+}

@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark theme matching the dashboard design from specs */
+    --background: 0 0% 17%;          /* #2c2c2c */
+    --foreground: 0 0% 96%;          /* #f5f5f5 */
+    --card: 0 0% 32%;                /* #525252 */
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 25%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 259 90% 60%;          /* purple #6C3FF5 */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 25%;           /* #404040 */
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 25%;               /* #404040 */
+    --muted-foreground: 0 0% 70%;    /* #b3b3b3 */
+    --accent: 0 0% 28%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 35%;              /* #5a5a5a */
+    --input: 0 0% 35%;
+    --ring: 259 90% 60%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

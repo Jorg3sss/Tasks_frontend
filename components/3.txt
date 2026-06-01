@@ -1,0 +1,43 @@
+"Actúa como un Diseñador UI/UX Senior y Frontend Developer. 
+Necesito que generes un componente de React (usando Tailwind CSS) para un 'Dashboard de Tareas Universitarias'. Quiero un diseño estrictamente minimalista y dark mode, inspirado en herramientas como Linear o Notion.
+
+Reglas Visuales (Design Tokens) OBLIGATORIAS:
+
+El fondo de la página debe ser: #2c2c2c
+
+El fondo de las tarjetas (Cards) debe ser exactamente: #525252
+
+El borde de las tarjetas debe ser: #5a5a5a
+
+Los fondos de las etiquetas o badges deben ser: #404040
+
+El texto principal debe ser blanco roto (#f5f5f5) y el texto secundario gris claro (#b3b3b3 o #a0a0a0).
+
+Cero sombras pesadas o degradados llamativos. Todo debe ser plano, sutil y elegante.
+
+Sin imágenes ilustrativas. Toda la jerarquía debe basarse en la tipografía y el espaciado (padding).
+
+Estructura del Componente:
+
+Un Header simple con el título y un indicador de sincronización.
+
+Filtros de texto subrayado (Todas, Pendientes, Entregadas).
+
+Una cuadrícula (Grid) de tarjetas.
+
+Contenido de las Tarjetas (Cards):
+Cada tarjeta debe mostrar:
+
+Nombre de la materia (pequeño, arriba a la izquierda).
+
+Título de la tarea (grande y claro).
+
+Fecha de entrega (abajo a la izquierda, con un ícono de reloj sutil).
+
+ID de la tarea (abajo a la derecha, muy tenue).
+
+Etiqueta de Estado: Un badge pequeño que diga 'Pendiente', 'Entregada' o 'Atrasada', acompañado de un punto de color (Amarillo, Verde o Rojo tenues).
+
+Etiqueta de Tipo: Un badge pequeño indicando si es 'Ensayo', 'Código', 'Presentación', etc., acompañado de un ícono de Lucide React.
+
+Las tarjetas NO deben tener botones de 'ver más' o contenido expandible, solo un efecto hover sutil que cambie ligeramente el fondo y achique la tarjeta un 2% (active:scale)."

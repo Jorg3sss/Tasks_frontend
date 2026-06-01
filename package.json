@@ -1,0 +1,22 @@
+{
+  "name": "proyecto-tareas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "devDependencies": {
+    "@nuxtjs/tailwindcss": "^6.11.4",
+    "nuxt": "^3.10.3"
+  },
+  "dependencies": {
+    "clsx": "^2.1.0",
+    "lucide-vue-next": "^0.344.0",
+    "tailwind-merge": "^2.2.1",
+    "unstorage": "^1.17.5"
+  }
+}
