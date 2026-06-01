@@ -1,0 +1,296 @@
+{
+  "project": "Homework Solution Platform - Frontend",
+  "description": "Plataforma de gestión de tareas académicas con soluciones generadas por IA (Gemini/n8n)",
+  "version": "1.0.0",
+  "lastUpdated": "2026-05-31T10:00:00Z",
+  "rules": [
+    {
+      "id": "R001",
+      "rule": "Todos los agentes deben leer Agents.md antes de procesar cualquier instrucción",
+      "severity": "hard",
+      "category": "context"
+    },
+    {
+      "id": "R002",
+      "rule": "Ningún agente puede aprobar código sin revisar review.md del Reviewer Agent",
+      "severity": "hard",
+      "category": "quality"
+    },
+    {
+      "id": "R003",
+      "rule": "Cada tarea completada debe tener commit en rama dedicada con mensaje descriptivo",
+      "severity": "hard",
+      "category": "versioning"
+    },
+    {
+      "id": "R004",
+      "rule": "TypeScript estricto: prohibido uso de 'any' en código de producción",
+      "severity": "hard",
+      "category": "type-safety"
+    },
+    {
+      "id": "R005",
+      "rule": "Prohibido commitear secrets, keys o credenciales en el repositorio",
+      "severity": "hard",
+      "category": "security"
+    },
+    {
+      "id": "R006",
+      "rule": "Todos los fetch deben tener manejo de errores con try-catch",
+      "severity": "hard",
+      "category": "error-handling"
+    },
+    {
+      "id": "R007",
+      "rule": "Componentes Vue deben usar Composition API con <script setup>",
+      "severity": "medium",
+      "category": "conventions"
+    },
+    {
+      "id": "R008",
+      "rule": "Usar Tailwind CSS para estilos, no CSS personalizado",
+      "severity": "medium",
+      "category": "styling"
+    },
+    {
+      "id": "R009",
+      "rule": "Tests unitarios obligatorios para composables (90%+ coverage)",
+      "severity": "medium",
+      "category": "testing"
+    },
+    {
+      "id": "R010",
+      "rule": "README.md debe actualizarse con cada feature completada",
+      "severity": "medium",
+      "category": "documentation"
+    }
+  ],
+  "features": [
+    {
+      "id": "F001",
+      "name": "calendar_sync",
+      "title": "Sincronización de calendario Moodle",
+      "description": "Importar calendarios .ics y crear tareas automáticamente",
+      "acceptance": [
+        "Usuario puede pegar URL de calendario .ics",
+        "Backend descarga y parsea el archivo",
+        "Tareas se crean en base de datos",
+        "Dashboard muestra tareas sincronizadas"
+      ],
+      "status": "completed",
+      "priority": "critical",
+      "assignedAgent": "state-composable",
+      "dependencies": [],
+      "createdAt": "2026-05-01T00:00:00Z",
+      "completedAt": "2026-05-15T00:00:00Z"
+    },
+    {
+      "id": "F002",
+      "name": "task_dashboard",
+      "title": "Dashboard de tareas con filtros",
+      "description": "Visualización de tareas con filtros por status y materia",
+      "acceptance": [
+        "Lista de tareas visible en dashboard",
+        "Filtros por status: Pendientes, Entregadas, Atrasadas, Completadas",
+        "Filtro por materia (multi-select)",
+        "Indicadores visuales por tipo de tarea"
+      ],
+      "status": "completed",
+      "priority": "high",
+      "assignedAgent": "ui-dev",
+      "dependencies": ["F001"],
+      "createdAt": "2026-05-05T00:00:00Z",
+      "completedAt": "2026-05-20T00:00:00Z"
+    },
+    {
+      "id": "F003",
+      "name": "solution_request",
+      "title": "Solicitud de soluciones con IA",
+      "description": "Botón para solicitar solución generada por Gemini/n8n",
+      "acceptance": [
+        "Botón 'Generar solución con IA' visible en tareas",
+        "Click envía solicitud a backend",
+        "UI muestra estado 'queued'",
+        "Email de notificación cuando solución está lista"
+      ],
+      "status": "completed",
+      "priority": "critical",
+      "assignedAgent": "state-composable",
+      "dependencies": ["F002"],
+      "createdAt": "2026-05-10T00:00:00Z",
+      "completedAt": "2026-05-25T00:00:00Z"
+    },
+    {
+      "id": "F004",
+      "name": "solution_viewer",
+      "title": "Visor de soluciones",
+      "description": "Modal para ver soluciones en Markdown y descargar PDF/ZIP",
+      "acceptance": [
+        "Modal abre al hacer click en tarea con solución",
+        "Renderiza contenido Markdown correctamente",
+        "Botones de descarga PDF/ZIP funcionales",
+        "Cierra con botón X o click fuera"
+      ],
+      "status": "completed",
+      "priority": "high",
+      "assignedAgent": "ui-dev",
+      "dependencies": ["F003"],
+      "createdAt": "2026-05-12T00:00:00Z",
+      "completedAt": "2026-05-26T00:00:00Z"
+    },
+    {
+      "id": "F005",
+      "name": "user_profile",
+      "title": "Perfil de usuario",
+      "description": "Página de perfil con datos personales y configuración",
+      "acceptance": [
+        "Muestra nombre, email, semestre, licenciatura",
+        "Permite editar datos personales",
+        "Muestra URL de calendario sincronizado",
+        "Sección de portada PDF"
+      ],
+      "status": "completed",
+      "priority": "medium",
+      "assignedAgent": "ui-dev",
+      "dependencies": [],
+      "createdAt": "2026-05-08T00:00:00Z",
+      "completedAt": "2026-05-22T00:00:00Z"
+    },
+    {
+      "id": "F006",
+      "name": "cover_management",
+      "title": "Gestión de portadas PDF",
+      "description": "Subir, generar con IA, previsualizar y descargar portadas",
+      "acceptance": [
+        "Upload de PDF personalizado",
+        "Generación de portada con IA usando datos de perfil",
+        "Preview de portada en nueva pestaña",
+        "Descarga directa de portada",
+        "Eliminación de portada"
+      ],
+      "status": "completed",
+      "priority": "medium",
+      "assignedAgent": "state-composable",
+      "dependencies": ["F005"],
+      "createdAt": "2026-05-15T00:00:00Z",
+      "completedAt": "2026-05-28T00:00:00Z"
+    },
+    {
+      "id": "F007",
+      "name": "dark_mode",
+      "title": "Modo oscuro/claro",
+      "description": "Toggle de tema con persistencia de preferencia",
+      "acceptance": [
+        "Botón de toggle visible en header",
+        "Cambio instantáneo entre temas",
+        "Preferencia guardada en localStorage",
+        "Todos los componentes soportan ambos temas"
+      ],
+      "status": "completed",
+      "priority": "low",
+      "assignedAgent": "ui-dev",
+      "dependencies": ["F002"],
+      "createdAt": "2026-05-18T00:00:00Z",
+      "completedAt": "2026-05-27T00:00:00Z"
+    },
+    {
+      "id": "F008",
+      "name": "manual_sync",
+      "title": "Sincronización manual de calendario",
+      "description": "Botón 'Actualizar' para re-sincronizar tareas",
+      "acceptance": [
+        "Botón 'Actualizar' visible en dashboard",
+        "Click llama a POST /api/calendar/sync",
+        "Muestra mensaje: 'Se sincronizaron X tarea(s) nueva(s)'",
+        "Refresca lista de tareas y materias"
+      ],
+      "status": "completed",
+      "priority": "high",
+      "assignedAgent": "state-composable",
+      "dependencies": ["F001"],
+      "createdAt": "2026-05-20T00:00:00Z",
+      "completedAt": "2026-05-28T00:00:00Z"
+    },
+    {
+      "id": "F009",
+      "name": "new_dto_integration",
+      "title": "Integración de nuevo DTO de n8n",
+      "description": "Adaptar SolutionViewer para consumir metadata_analisis y solucion_academica",
+      "acceptance": [
+        "SolutionViewer parsea solucion_academica.desarrollo_markdown",
+        "Maneja plano_diapositivas para PRESENTATION",
+        "TypeScript types actualizados con NewSolutionDTO",
+        "Tests unitarios cubren happy path y edge cases"
+      ],
+      "status": "pending",
+      "priority": "high",
+      "assignedAgent": "state-composable",
+      "dependencies": ["F004"],
+      "createdAt": "2026-05-31T00:00:00Z",
+      "completedAt": null
+    },
+    {
+      "id": "F010",
+      "name": "presentation_slides_renderer",
+      "title": "Renderizador de diapositivas",
+      "description": "Componente para renderizar plano_diapositivas con estilo visual",
+      "acceptance": [
+        "Componente SlideRenderer creado",
+        "Soporta diferentes layouts (titulo_centrado, contenido_doble, etc.)",
+        "Aplica estilo_visual (minimal_light, dark_modern, etc.)",
+        "Muestra notas_orador en sección separada"
+      ],
+      "status": "pending",
+      "priority": "high",
+      "assignedAgent": "ui-dev",
+      "dependencies": ["F009"],
+      "createdAt": "2026-05-31T00:00:00Z",
+      "completedAt": null
+    },
+    {
+      "id": "F011",
+      "name": "solution_tests",
+      "title": "Tests unitarios para useSolution",
+      "description": "Cobertura completa del composable useSolution con nuevo DTO",
+      "acceptance": [
+        "Tests para fetchSolution con nuevo DTO",
+        "Tests para manejo de plano_diapositivas null",
+        "Tests para presentaciones con slides",
+        "Tests para errores de API",
+        "Coverage: 90%+"
+      ],
+      "status": "pending",
+      "priority": "medium",
+      "assignedAgent": "test-agent",
+      "dependencies": ["F009"],
+      "createdAt": "2026-05-31T00:00:00Z",
+      "completedAt": null
+    },
+    {
+      "id": "F012",
+      "name": "dto_documentation",
+      "title": "Documentación del nuevo formato DTO",
+      "description": "Actualizar README y crear guía de integración del nuevo DTO",
+      "acceptance": [
+        "README.md actualizado con ejemplo de nuevo DTO",
+        "Tipos TypeScript documentados",
+        "Ejemplos de uso en SolutionViewer",
+        "Guía de migración desde formato legacy"
+      ],
+      "status": "pending",
+      "priority": "medium",
+      "assignedAgent": "doc-agent",
+      "dependencies": ["F009", "F010"],
+      "createdAt": "2026-05-31T00:00:00Z",
+      "completedAt": null
+    }
+  ],
+  "statistics": {
+    "total": 12,
+    "completed": 8,
+    "in_progress": 0,
+    "pending": 4,
+    "blocked": 0,
+    "discarded": 0
+  }
+}
